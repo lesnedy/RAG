@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AfyaCare Health Chatbot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="nav container">
+        <div class="logo">AfyaCare</div>
+        <a class="whatsapp-link" href="https://wa.me/255789611390" target="_blank" rel="noopener noreferrer"
+          >Chat on WhatsApp</a
+        >
+      </nav>
+      <section class="hero-content container">
+        <div>
+          <p class="kicker">Trusted health information assistant</p>
+          <h1>Ask reliable questions about HIV/AIDS, Malaria, COVID-19, Chickenpox, and STDs.</h1>
+          <p>
+            AfyaCare provides clear educational health information based on trusted organizations such as WHO and CDC.
+            It is not a replacement for professional medical care.
+          </p>
+          <button id="start-chat" class="primary-btn">Start Chat</button>
+        </div>
+      </section>
+    </header>
+
+    <main class="container app-grid">
+      <aside class="sidebar card">
+        <h2>Quick Access</h2>
+        <div class="search-wrap">
+          <input id="disease-search" type="search" placeholder="Search disease topic..." />
+        </div>
+        <div id="topic-list" class="topic-list"></div>
+
+        <section class="faq">
+          <h3>FAQ</h3>
+          <details>
+            <summary>Can this chatbot diagnose me?</summary>
+            <p>No. It offers educational information only. Please consult a doctor for diagnosis.</p>
+          </details>
+          <details>
+            <summary>Is this available on WhatsApp?</summary>
+            <p>
+              Yes. Use
+              <a href="https://wa.me/255789611390" target="_blank" rel="noopener noreferrer">+255789611390</a>
+              to open chat. For production bots, connect via WhatsApp Business API/Twilio.
+            </p>
+          </details>
+          <details>
+            <summary>What language is supported?</summary>
+            <p>English and Swahili are supported in this interface.</p>
+          </details>
+        </section>
+      </aside>
+
+      <section class="chat card" id="chat-section">
+        <div class="chat-header">
+          <h2>Health Chatbot</h2>
+          <div class="controls">
+            <label for="language">Language:</label>
+            <select id="language">
+              <option value="en">English</option>
+              <option value="sw">Swahili</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="chat-log" class="chat-log" aria-live="polite"></div>
+
+        <div class="quick-replies" id="quick-replies">
+          <button data-q="Symptoms">Symptoms</button>
+          <button data-q="Prevention">Prevention</button>
+          <button data-q="Treatment">Treatment</button>
+          <button data-q="Emergency signs">Emergency signs</button>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="Ask a question about HIV/AIDS, Malaria, COVID-19, Chickenpox, or STDs..."
+            required
+          />
+          <button type="submit" class="primary-btn">Send</button>
+        </form>
+
+        <p class="disclaimer">
+          ⚠️ Medical Disclaimer: This chatbot provides informational guidance only and does not replace professional
+          medical advice. In emergencies, go to the nearest healthcare facility immediately.
+        </p>
+      </section>
+    </main>
+
+    <footer class="container footer">
+      <p>Sources: WHO and CDC references are included in responses when relevant.</p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
