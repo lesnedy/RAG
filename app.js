@@ -91,6 +91,8 @@ const topicList = document.getElementById('topic-list');
 const startChatBtn = document.getElementById('start-chat');
 const chatSection = document.getElementById('chat-section');
 
+let activeTopic = 'hiv/aids';
+
 function addBubble(text, type = 'bot', isLoader = false) {
   const div = document.createElement('div');
   div.className = `bubble ${type}`;
@@ -133,6 +135,8 @@ function responseFor(question, lang = 'en') {
 
 function sendMessage(text) {
   const lang = languageSelect.value;
+  const inferredTopic = inferTopic(text);
+  if (inferredTopic) activeTopic = inferredTopic;
   addBubble(text, 'user');
   const loader = addBubble('Typing', 'bot', true);
 
@@ -165,7 +169,7 @@ form.addEventListener('submit', (e) => {
 
 quickReplies.addEventListener('click', (e) => {
   if (e.target.tagName !== 'BUTTON') return;
-  const selected = inferTopic(input.value) || 'hiv/aids';
+  const selected = activeTopic || 'hiv/aids';
   const q = `${e.target.dataset.q} of ${selected}`;
   sendMessage(q);
 });
